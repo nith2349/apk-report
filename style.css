@@ -1,0 +1,245 @@
+/* ---- design tokens ---- */
+:root {
+  --bg:            #0D1117;
+  --surface:       #161B22;
+  --surface-raised:#1C2128;
+  --border:        #30363D;
+  --text:          #E6EDF3;
+  --text-dim:      #7D8590;
+  --signal-clear:  #3DDC84; /* Android's own green, repurposed: "nothing flagged" */
+  --signal-flag:   #F0883E; /* warm amber: "worth a look", not alarmist red */
+
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+html { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+}
+
+code, .mono { font-family: var(--font-mono); }
+
+/* ---- topbar ---- */
+.topbar {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.topbar-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.logo {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+.logo-accent { color: var(--signal-clear); }
+.tagline {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  font-family: var(--font-mono);
+}
+
+/* ---- layout ---- */
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+.intro { margin-bottom: 28px; }
+.intro p {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  max-width: 56ch;
+}
+.intro code {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.85em;
+}
+
+/* ---- dropzone ---- */
+.dropzone-wrap { margin-bottom: 24px; }
+.dropzone {
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 48px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+.dropzone:hover,
+.dropzone:focus-visible {
+  border-color: var(--signal-clear);
+  background: var(--surface-raised);
+}
+.dropzone:focus-visible {
+  outline: 2px solid var(--signal-clear);
+  outline-offset: 2px;
+}
+.dropzone.dragover {
+  border-color: var(--signal-clear);
+  background: var(--surface-raised);
+}
+.dropzone-label {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+.dropzone-sub {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+/* ---- scan log: the signature element ---- */
+.scanlog {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 24px;
+}
+.scanlog-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 0;
+  opacity: 0;
+  animation: scanline-in 220ms ease forwards;
+}
+.scanlog-line .status { color: var(--signal-clear); }
+@keyframes scanline-in {
+  from { opacity: 0; transform: translateY(-2px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scanlog-line { animation: none; opacity: 1; }
+}
+
+/* ---- report ---- */
+.report { display: flex; flex-direction: column; gap: 18px; }
+
+.report-header {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 18px 20px;
+}
+.report-app-name { font-size: 1.15rem; font-weight: 600; }
+.report-package {
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  margin-top: 2px;
+}
+.report-meta {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 16px 20px;
+}
+.panel.signal-clear { border-left-color: var(--signal-clear); }
+.panel.signal-flag { border-left-color: var(--signal-flag); }
+
+.panel-title {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+}
+.panel-title .count { color: var(--text); }
+
+.pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pill {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 8px;
+}
+
+.tracker-item {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.tracker-item:last-child { border-bottom: none; }
+.tracker-name { font-weight: 500; }
+.tracker-cat {
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  margin-left: 8px;
+}
+
+.empty-note {
+  color: var(--text-dim);
+  font-size: 0.88rem;
+}
+
+/* ---- error ---- */
+.error-box {
+  border: 1px solid var(--signal-flag);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 16px 20px;
+  color: var(--signal-flag);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+}
+
+/* ---- footer ---- */
+.footer {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+  color: var(--text-dim);
+  font-size: 0.78rem;
+}
+.footer a { color: var(--text-dim); }
+.footer a:hover { color: var(--signal-clear); }
+
+@media (max-width: 480px) {
+  .dropzone { padding: 36px 16px; }
+  .report-meta { gap: 10px; }
+}

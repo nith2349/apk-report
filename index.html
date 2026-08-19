@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>apk-report — know before you install</title>
+<meta name="description" content="Drop an APK, see its permissions, exported components, and trackers before you install it. Runs entirely in your browser — the file never leaves your device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="logo">apk<span class="logo-accent">·</span>report</span>
+    <span class="tagline">know before you install</span>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <p>Drop an <code>.apk</code> file below. This page reads its permissions, exported components, and known trackers — entirely in your browser. Nothing is uploaded anywhere.</p>
+  </section>
+
+  <section class="dropzone-wrap">
+    <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose or drop an APK file to analyze">
+      <div class="dropzone-label">drop an .apk here</div>
+      <div class="dropzone-sub">or click to choose a file</div>
+      <input id="file-input" type="file" accept=".apk" hidden>
+    </div>
+  </section>
+
+  <section id="log" class="scanlog" hidden aria-live="polite"></section>
+
+  <section id="report" class="report" hidden></section>
+
+  <section id="error" class="error-box" hidden role="alert"></section>
+</main>
+
+<footer class="footer">
+  <p>
+    Tracker signatures from
+    <a href="https://exodus-privacy.eu.org/" target="_blank" rel="noopener">Exodus Privacy</a>,
+    used under the Open Database License. Manifest and dex parsing run entirely
+    client-side — no server, no upload, no account.
+  </p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
